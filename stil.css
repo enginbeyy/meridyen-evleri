@@ -60,3 +60,4 @@ body.dokunmatik.gez #panel, body.dokunmatik.gez #menu { display: none !important
   #menu { display: block; }
   #baslik .alt, #yardim { display: none; }
 }
+body.dokunmatik #yardim { display: none; }

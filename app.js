@@ -20,9 +20,9 @@ const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);   // Blender (z yukarı) -
 
 // ------------------------------------------------------------------ temel
 const tuval = document.getElementById('sahne');
-const renderer = new THREE.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: !DOKUN });   // log derinlik mobilde pahalı
 renderer.localClippingEnabled = true;
-renderer.setPixelRatio(Math.min(devicePixelRatio, DOKUN ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, DOKUN ? 1.25 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.AgXToneMapping;
@@ -91,7 +91,7 @@ function malzemeKur(kok, paket) {
         ms.forEach(m => { if (m.map) m.map.anisotropy = 4; m.envMapIntensity = 0.8; if (m.transparent || m.alphaTest) m.alphaTest = 0.4; });
       }
       if (paket !== 'arsa') (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.clippingPlanes = kesitDuz; });
-      o.geometry.computeBoundsTree?.();
+      if (carpisma.includes(o) || ud.kapi || o.parent?.userData?.mentese_yon !== undefined || !DOKUN) o.geometry.computeBoundsTree?.();
     }
     if (ud.mentese_yon !== undefined) {
       kapilar.push({ nesne: o, q0: o.quaternion.clone(), yon: ud.mentese_yon, max: ud.aci_max || 90, aci: 0, hedef: 0 });
@@ -103,10 +103,50 @@ function malzemeKur(kok, paket) {
 
 function yukle(ad, pay, toplam) {
   return new Promise(res => {
-    yukleyici.load(V + ad + '.glb' + S, g => { malzemeKur(g.scene, ad); sahne.add(g.scene); res(g.scene); },
+    yukleyici.load(V + ad + '.glb' + S, async g => {
+        malzemeKur(g.scene, ad);
+        if (DOKUN) await hafiflet(g.scene);
+        sahne.add(g.scene); res(g.scene);
+      },
       e => { if (e.total) ilerleme((pay + Math.min(1, e.loaded / e.total)) / toplam, ad); },   // sıkıştırılmış aktarımda loaded > total olabilir
       () => { console.warn('yüklenemedi', ad); res(null); });
   });
+}
+
+// mobil/tablet: Safari bellek sınırını aşınca sayfayı yeniden yükler → dokuları küçült, normal haritaları at
+async function hafiflet(kok) {
+  const isler = new Map();
+  kok.traverse(o => {
+    if (!o.isMesh) return;
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+      if (m.normalMap) { m.normalMap = null; m.needsUpdate = true; }
+      if (m.roughnessMap) { m.roughnessMap = null; m.needsUpdate = true; }
+      if (m.map && !isler.has(m.map)) isler.set(m.map, m.isMeshBasicMaterial ? 2048 : 512);
+    }
+  });
+  await Promise.all([...isler].map(async ([t, azami]) => {
+    const im = t.image; if (!im || !im.width || im.width <= azami) return;
+    const w = azami, h = Math.round(im.height * azami / im.width);
+    let yeni = null;
+    try {
+      yeni = await createImageBitmap(im, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' });
+      if (yeni.width !== w) { yeni.close(); yeni = null; }   // seçenek yok sayıldıysa (eski WebKit)
+    } catch (e) { yeni = null; }
+    if (!yeni) {   // yedek yol: tuvale çizerek küçült (iPad'deki her tarayıcı WebKit kullanır)
+      yeni = document.createElement('canvas'); yeni.width = w; yeni.height = h;
+      yeni.getContext('2d').drawImage(im, 0, 0, w, h);
+    }
+    im.close?.(); t.image = yeni; t.needsUpdate = true;
+  }));
+}
+function bosalt(kok) {   // daireyi bellekten tamamen çıkar
+  const ms = new Set();
+  kok.traverse(o => { if (!o.isMesh) return; ms.add(o); o.geometry.disposeBoundsTree?.(); o.geometry.dispose();
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.map?.dispose(); m.dispose(); } });
+  sahne.remove(kok);
+  for (const a of [carpisma]) for (let i = a.length - 1; i >= 0; i--) if (ms.has(a[i])) a.splice(i, 1);
+  for (const a of [kapilar, lameller]) for (let i = a.length - 1; i >= 0; i--) { let k = false; a[i].nesne.traverse(o => k ||= ms.has(o)); if (k) a.splice(i, 1); }
+  for (const g in lmMesh) lmMesh[g] = lmMesh[g].filter(o => !ms.has(o));
 }
 
 function ilerleme(o, ad) {
@@ -126,8 +166,14 @@ async function basla() {
   // masaüstü: daireler arkadan sırayla; dokunmatik: yalnız istenince (veri + bellek tasarrufu)
   if (!DOKUN) tumDaireler();
 }
-const daireYuk = {};
+const daireYuk = {}, sonKullanim = [];
+const AZAMI_DAIRE = DOKUN ? 2 : 6;          // tablette/telefonda aynı anda bellekte en çok 2 daire
 function daireYukle(d) {
+  sonKullanim.splice(sonKullanim.indexOf(d) >>> 0, sonKullanim.includes(d) ? 1 : 0); sonKullanim.push(d);
+  while (sonKullanim.length > AZAMI_DAIRE) {
+    const eski = sonKullanim.shift(), p = daireYuk[eski]; delete daireYuk[eski];
+    p?.then(k => k && bosalt(k));
+  }
   return daireYuk[d] ||= yukle('ic_' + d, 0, 1).then(s => { bilgi(`Daire ${d} yüklendi`); return s; });
 }
 async function tumDaireler() { for (const d of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6']) await daireYukle(d); }
@@ -261,7 +307,7 @@ function modSec(m, giris, yaw) {
     ayak.copy(g); kamera.position.set(g.x, g.y + GOZ, g.z);
     kamera.rotation.set(0, yaw ?? (giris ? icYonu(kamera.position) : 0), 0, 'YXZ');
     if (!giris) kamera.lookAt(b2t(9.1, 6, 1.2));
-    if (DOKUN) { if (!giris) tumDaireler(); } else yurume.lock();
+    if (DOKUN) { if (!giris) katDaireleri(0).forEach(daireYukle); } else yurume.lock();
     document.body.classList.remove('panel-acik');
   } else if (yurume.isLocked) yurume.unlock();
   yardimYaz();
@@ -476,7 +522,12 @@ function yurumeGuncelle(dt) {
   const h = zeminKotu(ayak);
   if (h !== null && h >= ayak.y - 0.5 && h <= ayak.y + ADIM) ayak.y = h;
   kamera.position.set(ayak.x, ayak.y + GOZ, ayak.z);
+  if (DOKUN) {   // merdivenle kat değişince o katın daireleri yüklensin (eskiler boşalır)
+    let kz = KAT_Z[0]; for (const z of KAT_Z) if (z <= ayak.y + 0.5) kz = z;
+    if (kz !== sonKat) { sonKat = kz; katDaireleri(kz).forEach(daireYukle); }
+  }
 }
+let sonKat = null;
 
 // ------------------------------------------------------------------ döngü
 const saat = new THREE.Clock();
