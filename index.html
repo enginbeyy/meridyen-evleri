@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridyen Evleri · Sanal Gezinti</title>
+<link rel="stylesheet" href="stil.css?v=3">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="sahne"></canvas>
+
+<div id="yukleme">
+  <div class="kutu">
+    <div class="marka">MERİDYEN EVLERİ</div>
+    <div class="alt">Sanal gezinti yükleniyor</div>
+    <div class="cubuk"><div id="ilerleme"></div></div>
+    <div id="yukleme-metin">Hazırlanıyor…</div>
+  </div>
+</div>
+
+<header id="baslik">
+  <div class="marka">MERİDYEN EVLERİ</div>
+  <div class="alt">Bodrum + 4 kat · 6 daire · bioklimatik pergolalı dubleksler</div>
+</header>
+
+<aside id="panel">
+  <section>
+    <h3>Görünüm</h3>
+    <div class="dugmeler" id="gorunum">
+      <button data-g="dis" class="secili">Dış</button>
+      <button data-g="kus">Kuş bakışı</button>
+      <button data-g="gez">Gez</button>
+    </div>
+  </section>
+  <section>
+    <h3>Cephe</h3>
+    <div class="dugmeler" id="cephe">
+      <button data-c="modern" class="secili">Modern beyaz + ahşap</button>
+      <button data-c="tas">Doğal taş + bronz</button>
+    </div>
+  </section>
+  <section>
+    <h3>Kat kesiti</h3>
+    <div class="dugmeler kucuk" id="kesit">
+      <button data-k="-1" class="secili">Tümü</button>
+      <button data-k="0">Bodrum</button>
+      <button data-k="1">Zemin</button>
+      <button data-k="2">1. kat</button>
+      <button data-k="3">2. kat</button>
+      <button data-k="4">3. kat</button>
+    </div>
+  </section>
+  <section>
+    <h3>Pergola <span id="pergola-deger">55°</span></h3>
+    <input type="range" id="pergola" min="0" max="90" value="55">
+    <div class="ipucu">0° kapalı · 90° tam açık</div>
+  </section>
+  <section>
+    <h3>Daireler</h3>
+    <div id="daireler"></div>
+  </section>
+</aside>
+
+<div id="nisan"></div>
+<div id="yardim"></div>
+<div id="bilgi"></div>
+
+<script type="module" src="app.js?v=17"></script>
+</body>
+</html>
