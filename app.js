@@ -11,7 +11,9 @@ THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const V = 'varlik/';
-const S = '?v=14';                 // önbellek sürümü: varlıklar yeniden pişirilince artır
+const S = '?v=14';
+const DOKUN = matchMedia('(pointer: coarse)').matches;   // telefon/tablet: joystick + sürükleyerek bak
+if (DOKUN) document.body.classList.add('dokunmatik');                 // önbellek sürümü: varlıklar yeniden pişirilince artır
 const CEPHE_GRUP = ['kat_zemin', 'kat_kat1', 'kat_kat2', 'kat_kat3', 'kat_cati', 'kat_bodrum', 'dograma', 'dis', 'pergola'];
 const KAT_Z = [-3.1, 0, 3.1, 6.2, 9.3];          // kesit düğmeleri: Bodrum..3. kat (Blender z)
 const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);   // Blender (z yukarı) -> three (y yukarı)
@@ -20,7 +22,7 @@ const b2t = (x, y, z) => new THREE.Vector3(x, z, -y);   // Blender (z yukarı) -
 const tuval = document.getElementById('sahne');
 const renderer = new THREE.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: true });
 renderer.localClippingEnabled = true;
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, DOKUN ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.AgXToneMapping;
@@ -28,7 +30,8 @@ renderer.toneMappingExposure = 1.0;
 
 const sahne = new THREE.Scene();
 sahne.background = new THREE.Color(0xbfd3e2);
-const kamera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 800);
+const dikeyFov = () => innerWidth < innerHeight ? 72 : 50;   // dik telefonda yatay görüş daralmasın
+const kamera = new THREE.PerspectiveCamera(dikeyFov(), innerWidth / innerHeight, 0.1, 800);
 kamera.position.copy(b2t(36, -30, 14));
 
 const orbit = new OrbitControls(kamera, tuval);
@@ -101,7 +104,7 @@ function malzemeKur(kok, paket) {
 function yukle(ad, pay, toplam) {
   return new Promise(res => {
     yukleyici.load(V + ad + '.glb' + S, g => { malzemeKur(g.scene, ad); sahne.add(g.scene); res(g.scene); },
-      e => { if (e.total) ilerleme((pay + e.loaded / e.total) / toplam, ad); },
+      e => { if (e.total) ilerleme((pay + Math.min(1, e.loaded / e.total)) / toplam, ad); },   // sıkıştırılmış aktarımda loaded > total olabilir
       () => { console.warn('yüklenemedi', ad); res(null); });
   });
 }
@@ -120,8 +123,15 @@ async function basla() {
   // dış kabuk önce; ilk ikisi yüklenince sahne açılır, daireler arkadan gelir
   for (let i = 0; i < 2; i++) await yukle(sira[i], i, 2);
   document.getElementById('yukleme').classList.add('bitti');
-  for (let i = 2; i < sira.length; i++) { await yukle(sira[i], 0, 1); bilgi(`${sira[i].replace('ic_', 'Daire ')} yüklendi`); }
+  // masaüstü: daireler arkadan sırayla; dokunmatik: yalnız istenince (veri + bellek tasarrufu)
+  if (!DOKUN) tumDaireler();
 }
+const daireYuk = {};
+function daireYukle(d) {
+  return daireYuk[d] ||= yukle('ic_' + d, 0, 1).then(s => { bilgi(`Daire ${d} yüklendi`); return s; });
+}
+async function tumDaireler() { for (const d of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6']) await daireYukle(d); }
+function katDaireleri(z) { return veri ? veri.daireler.filter(d => d.kat.includes(z)).map(d => d.id) : []; }
 
 // ------------------------------------------------------------------ arayüz
 function bilgi(m, sure = 2200) {
@@ -157,6 +167,7 @@ function kesit(i) {
   kesitDuz.length = 0;
   if (i < 0) { kesitH = null; return; }
   kesitH = KAT_Z[i] + 1.4;
+  katDaireleri(KAT_Z[i]).forEach(daireYukle);
   kesitDuz.push(new THREE.Plane(new THREE.Vector3(0, -1, 0), kesitH));
 }
 document.getElementById('kesit').addEventListener('click', e => {
@@ -250,7 +261,8 @@ function modSec(m, giris, yaw) {
     ayak.copy(g); kamera.position.set(g.x, g.y + GOZ, g.z);
     kamera.rotation.set(0, yaw ?? (giris ? icYonu(kamera.position) : 0), 0, 'YXZ');
     if (!giris) kamera.lookAt(b2t(9.1, 6, 1.2));
-    yurume.lock();
+    if (DOKUN) { if (!giris) tumDaireler(); } else yurume.lock();
+    document.body.classList.remove('panel-acik');
   } else if (yurume.isLocked) yurume.unlock();
   yardimYaz();
 }
@@ -290,7 +302,9 @@ function daireListesi() {
     e.innerHTML = `<div class="ust"><b>${d.id}</b><span class="tip">${d.tip}</span></div>
       <div class="ayr">${d.stil} · ${kat} · ${d.net} m² net${d.dis ? ` + ${d.dis} m² ${d.kat.length > 1 ? 'teras' : 'balkon/bahçe'}` : ''}</div>
       <div class="dd"><button data-i="gez">İçeride gez</button><button data-i="kesit">Plandan bak</button></div>`;
-    e.querySelector('[data-i=gez]').onclick = () => {
+    e.querySelector('[data-i=gez]').onclick = async () => {
+      if (!daireYuk[d.id]) bilgi(`Daire ${d.id} yükleniyor…`, 6000);
+      await daireYukle(d.id);
       if (!d.bakis) return modSec('gez', b2t(d.giris[0], d.giris[1], d.giris[2]));
       const [px, py, hx, hy] = d.bakis, p = b2t(px, py, d.giris[2]), h = b2t(hx, hy, d.giris[2]);
       modSec('gez', p, Math.atan2(-(h.x - p.x), -(h.z - p.z)));
@@ -298,12 +312,48 @@ function daireListesi() {
     e.querySelector('[data-i=kesit]').onclick = () => {
       const i = KAT_Z.indexOf(d.kat[0]) ;
       const btn = document.querySelector(`#kesit [data-k="${i}"]`); secili(document.getElementById('kesit'), btn); kesit(i);
-      if (mod === 'gez') yurume.unlock();
+      if (mod === 'gez') { if (yurume.isLocked) yurume.unlock(); else modSec('dis'); }
+      document.body.classList.remove('panel-acik');
+      daireYukle(d.id);
       ucus(b2t(d.giris[0] + 2, d.giris[1] - 9, d.kat[0] + 13), b2t(d.giris[0], d.giris[1] + 3, d.kat[0]));
     };
     kap.appendChild(e);
   }
 }
+
+// ------------------------------------------------------------------ dokunmatik: joystick (yürü), sürükle (bak), dokun (kapı)
+const analog = { x: 0, y: 0 };
+const joy = document.getElementById('joy'), joyTop = joy.firstElementChild;
+let joyId = null, joyMerk = null;
+function joyHareket(e) {
+  let dx = e.clientX - joyMerk[0], dy = e.clientY - joyMerk[1]; const R = 50, l = Math.hypot(dx, dy);
+  if (l > R) { dx *= R / l; dy *= R / l; }
+  analog.x = dx / R; analog.y = dy / R; joyTop.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+joy.addEventListener('pointerdown', e => {
+  joyId = e.pointerId; const r = joy.getBoundingClientRect(); joyMerk = [r.left + r.width / 2, r.top + r.height / 2];
+  joy.setPointerCapture(e.pointerId); joyHareket(e);
+});
+joy.addEventListener('pointermove', e => { if (e.pointerId === joyId) joyHareket(e); });
+const joyBirak = e => { if (e.pointerId !== joyId) return; joyId = null; analog.x = analog.y = 0; joyTop.style.transform = ''; };
+joy.addEventListener('pointerup', joyBirak); joy.addEventListener('pointercancel', joyBirak);
+let bakId = null, bakSon = null, bakIlk = null;
+tuval.addEventListener('pointerdown', e => { if (mod !== 'gez' || !DOKUN) return; bakId = e.pointerId; bakSon = bakIlk = [e.clientX, e.clientY]; });
+tuval.addEventListener('pointermove', e => {
+  if (e.pointerId !== bakId) return;
+  const dx = e.clientX - bakSon[0], dy = e.clientY - bakSon[1]; bakSon = [e.clientX, e.clientY];
+  const eu = new THREE.Euler().setFromQuaternion(kamera.quaternion, 'YXZ');
+  eu.y -= dx * 0.005; eu.x = THREE.MathUtils.clamp(eu.x - dy * 0.005, -1.4, 1.4); eu.z = 0;
+  kamera.quaternion.setFromEuler(eu);
+});
+const bakBirak = e => {
+  if (e.pointerId !== bakId) return; bakId = null;
+  if (e.type === 'pointerup' && Math.hypot(e.clientX - bakIlk[0], e.clientY - bakIlk[1]) < 8)
+    kapiDene(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1));
+};
+tuval.addEventListener('pointerup', bakBirak); tuval.addEventListener('pointercancel', bakBirak);
+document.getElementById('cik').addEventListener('click', () => modSec('dis'));
+document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('panel-acik'));
 
 // ------------------------------------------------------------------ yürüme fiziği
 const GOZ = 1.62, YARICAP = 0.28, ADIM = 0.24;   // ADIM: çıkılabilir en yüksek basamak (merdiven rıhtı ~0.17)
@@ -406,8 +456,9 @@ function yurumeGuncelle(dt) {
   if (tus.KeyS || tus.ArrowDown) m.sub(ileri);
   if (tus.KeyD || tus.ArrowRight) m.add(sag);
   if (tus.KeyA || tus.ArrowLeft) m.sub(sag);
-  if (m.lengthSq()) {
-    m.normalize().multiplyScalar(hiz);
+  if (analog.x || analog.y) { m.addScaledVector(ileri, -analog.y); m.addScaledVector(sag, analog.x); }
+  if (m.lengthSq() > 1e-4) {
+    m.multiplyScalar(hiz * Math.min(1, m.length()) / m.length());   // joystick yarım itilirse yavaş
     const n = Math.max(1, Math.ceil(m.length() / 0.07));   // ince duvarı tek adımda aşmasın
     const parca = m.clone().divideScalar(n);
     for (let s = 0; s < n; s++) {
@@ -443,7 +494,7 @@ function dongu() {
   requestAnimationFrame(dongu);
 }
 addEventListener('resize', () => {
-  kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+  kamera.aspect = innerWidth / innerHeight; if (!window.__video) kamera.fov = dikeyFov(); kamera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
 });
 yardimYaz();
 dongu();

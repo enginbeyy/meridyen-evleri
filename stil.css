@@ -44,7 +44,19 @@ body.gez #nisan { display: block; }
 #bilgi { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--cam); padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .4s; pointer-events: none; }
 #bilgi.goster { opacity: 1; }
 
+#sahne { touch-action: none; }
+#menu, #cik, #joy { display: none; }
+#menu, #cik { position: fixed; top: 14px; right: 14px; z-index: 5; background: var(--cam); color: inherit; border: 1px solid var(--cizgi);
+  border-radius: 10px; padding: 10px 14px; font-size: 14px; backdrop-filter: blur(8px); }
+#joy { position: fixed; left: 24px; bottom: 30px; width: 120px; height: 120px; border-radius: 50%; z-index: 5; touch-action: none;
+  background: rgba(16, 22, 28, .35); border: 2px solid rgba(255,255,255,.35); }
+#joy div { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(255,255,255,.75); pointer-events: none; }
+body.dokunmatik.gez #joy, body.dokunmatik.gez #cik { display: block; }
+body.dokunmatik.gez #panel, body.dokunmatik.gez #menu { display: none !important; }
+
 @media (max-width: 720px) {
-  #panel { top: auto; bottom: 0; right: 0; left: 0; width: auto; max-height: 45%; border-radius: 12px 12px 0 0; }
+  #panel { display: none; top: auto; bottom: 0; right: 0; left: 0; width: auto; max-height: 55%; border-radius: 12px 12px 0 0; }
+  body.panel-acik #panel { display: block; }
+  #menu { display: block; }
   #baslik .alt, #yardim { display: none; }
 }
