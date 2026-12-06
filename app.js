@@ -11,7 +11,7 @@ THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const V = 'varlik/';
-const S = '?v=16';
+const S = '?v=18';
 const DOKUN = matchMedia('(pointer: coarse)').matches;   // telefon/tablet: joystick + sürükleyerek bak
 if (DOKUN) document.body.classList.add('dokunmatik');                 // önbellek sürümü: varlıklar yeniden pişirilince artır
 const CEPHE_GRUP = ['kat_zemin', 'kat_kat1', 'kat_kat2', 'kat_kat3', 'kat_cati', 'kat_bodrum', 'dograma', 'dis', 'pergola'];
@@ -313,7 +313,7 @@ function modSec(m, giris, yaw) {
   yardimYaz();
 }
 // yalnız ?dbg ile: kontrol çekimleri için (tasarim/web_goruntu.py)
-if (location.search.includes('dbg')) window.__dbg = { kamera, orbit, modSec, kesit, b2t, THREE, get ayak() { return ayak; }, get tus() { return tus; }, get yv() { return yv; }, sahne, engel: (...a) => engel(...a), zeminKotu: (...a) => zeminKotu(...a), duvarIt: (...a) => duvarIt(...a),
+if (location.search.includes('dbg')) window.__dbg = { kamera, orbit, modSec, kesit, b2t, THREE, get ayak() { return ayak; }, get tus() { return tus; }, get yv() { return yv; }, get kapilar() { return kapilar; }, sahne, engel: (...a) => engel(...a), zeminKotu: (...a) => zeminKotu(...a), duvarIt: (...a) => duvarIt(...a),
   // video kaydı (tasarim/video_kayit.py): kamerayı doğrudan kur, kesit yüksekliği ver, hemen çiz
   // o = {p, h, s (0: tam tepeden kuzey yukarıda, 1: h'ye bak), fov, kesit (Blender z | null), pergola (°)}
   kare(o) {
