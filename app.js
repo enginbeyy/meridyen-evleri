@@ -11,7 +11,7 @@ THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
 THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 const V = 'varlik/';
-const S = '?v=21';
+const S = '?v=23';
 const DOKUN = matchMedia('(pointer: coarse)').matches;   // telefon/tablet: joystick + sürükleyerek bak
 if (DOKUN) document.body.classList.add('dokunmatik');                 // önbellek sürümü: varlıklar yeniden pişirilince artır
 const CEPHE_GRUP = ['kat_zemin', 'kat_kat1', 'kat_kat2', 'kat_kat3', 'kat_cati', 'kat_bodrum', 'dograma', 'dis', 'pergola'];
