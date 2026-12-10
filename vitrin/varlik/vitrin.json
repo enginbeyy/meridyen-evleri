@@ -1,0 +1,879 @@
+{
+ "bilgi": {
+  "ad": "Meridyen Evleri",
+  "slogan": "Bodrum + 4 kat, 6 daire. Bahçe katından pergolalı çatı dubleksine, her daire farklı bir iç mimari dille döşendi.",
+  "adres": "Köşe parsel · İstanbul",
+  "sayilar": [
+   {
+    "d": "6",
+    "a": "daire, 2+1'den 4+1 dubleks'e"
+   },
+   {
+    "d": "188 m²",
+    "a": "bahçe + teras"
+   },
+   {
+    "d": "211 m²",
+    "a": "en büyük daire"
+   }
+  ]
+ },
+ "daireler": [
+  {
+   "id": "D1",
+   "baslik": "Bahçe katı, İskandinav",
+   "tip": "2+1",
+   "stil": "İskandinav",
+   "net": 94.6,
+   "dis": 21.1,
+   "katlar": [
+    {
+     "z": 0.0,
+     "ad": "Zemin kat",
+     "poly": [
+      [
+       [
+        0.0,
+        14.0
+       ],
+       [
+        7.4,
+        14.0
+       ],
+       [
+        7.4,
+        -3.0
+       ],
+       [
+        0.0,
+        -3.0
+       ]
+      ]
+     ],
+     "merkez": [
+      3.7,
+      7.0
+     ]
+    }
+   ],
+   "yon": "Güney + Kuzey + Batı",
+   "foto": [
+    "medya/d1_salon",
+    "medya/d1_mutfak",
+    "medya/d1_ebeveyn",
+    "medya/d1_banyo"
+   ],
+   "video": "medya/d1_gezinti.mp4",
+   "odalar": [
+    {
+     "ad": "Salon + mutfak",
+     "alan": 41.4,
+     "z": 0.0
+    },
+    {
+     "ad": "Antre",
+     "alan": 7.1,
+     "z": 0.0
+    },
+    {
+     "ad": "Banyo",
+     "alan": 6.65,
+     "z": 0.0
+    },
+    {
+     "ad": "Kiler / çamaşır",
+     "alan": 5.43,
+     "z": 0.0
+    },
+    {
+     "ad": "Koridor",
+     "alan": 2.36,
+     "z": 0.0
+    },
+    {
+     "ad": "Ebeveyn yatak",
+     "alan": 18.91,
+     "z": 0.0
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 12.74,
+     "z": 0.0
+    },
+    {
+     "ad": "Bahçe terası",
+     "alan": 21.09,
+     "z": 0.0
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "baslik": "Köşe bahçe dairesi",
+   "tip": "3+1",
+   "stil": "Modern minimal",
+   "net": 117.1,
+   "dis": 26.2,
+   "katlar": [
+    {
+     "z": 0.0,
+     "ad": "Zemin kat",
+     "poly": [
+      [
+       [
+        10.8,
+        -3.0
+       ],
+       [
+        10.8,
+        14.0
+       ],
+       [
+        20.0,
+        14.0
+       ],
+       [
+        20.0,
+        -3.0
+       ]
+      ]
+     ],
+     "merkez": [
+      15.4,
+      7.0
+     ]
+    }
+   ],
+   "yon": "Güney + Kuzey + Doğu",
+   "foto": [
+    "medya/d2_salon",
+    "medya/d2_mutfak",
+    "medya/d2_ebeveyn",
+    "medya/d2_banyo"
+   ],
+   "video": "medya/d2_gezinti.mp4",
+   "odalar": [
+    {
+     "ad": "Salon",
+     "alan": 24.08,
+     "z": 0.0
+    },
+    {
+     "ad": "Mutfak",
+     "alan": 21.75,
+     "z": 0.0
+    },
+    {
+     "ad": "Antre",
+     "alan": 9.47,
+     "z": 0.0
+    },
+    {
+     "ad": "Misafir WC",
+     "alan": 2.78,
+     "z": 0.0
+    },
+    {
+     "ad": "Banyo",
+     "alan": 4.66,
+     "z": 0.0
+    },
+    {
+     "ad": "Koridor",
+     "alan": 3.59,
+     "z": 0.0
+    },
+    {
+     "ad": "Ebeveyn banyosu",
+     "alan": 6.31,
+     "z": 0.0
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 12.47,
+     "z": 0.0
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 14.8,
+     "z": 0.0
+    },
+    {
+     "ad": "Ebeveyn yatak",
+     "alan": 17.19,
+     "z": 0.0
+    },
+    {
+     "ad": "Bahçe terası",
+     "alan": 26.22,
+     "z": 0.0
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "baslik": "Japandi 2+1",
+   "tip": "2+1",
+   "stil": "Japandi",
+   "net": 94.6,
+   "dis": 9.0,
+   "katlar": [
+    {
+     "z": 3.1,
+     "ad": "1. kat",
+     "poly": [
+      [
+       [
+        0.6,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        14.0
+       ],
+       [
+        7.4,
+        14.0
+       ],
+       [
+        7.4,
+        0.0
+       ],
+       [
+        6.8,
+        0.0
+       ],
+       [
+        6.8,
+        -1.6
+       ],
+       [
+        0.6,
+        -1.6
+       ]
+      ]
+     ],
+     "merkez": [
+      3.7,
+      7.0
+     ]
+    }
+   ],
+   "yon": "Güney + Kuzey + Batı",
+   "foto": [
+    "medya/d3_salon",
+    "medya/d3_mutfak",
+    "medya/d3_ebeveyn",
+    "medya/d3_banyo"
+   ],
+   "video": "medya/d3_gezinti.mp4",
+   "odalar": [
+    {
+     "ad": "Salon + mutfak",
+     "alan": 41.4,
+     "z": 3.1
+    },
+    {
+     "ad": "Antre",
+     "alan": 7.1,
+     "z": 3.1
+    },
+    {
+     "ad": "Banyo",
+     "alan": 6.65,
+     "z": 3.1
+    },
+    {
+     "ad": "Kiler / çamaşır",
+     "alan": 5.43,
+     "z": 3.1
+    },
+    {
+     "ad": "Koridor",
+     "alan": 2.36,
+     "z": 3.1
+    },
+    {
+     "ad": "Ebeveyn yatak",
+     "alan": 18.91,
+     "z": 3.1
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 12.74,
+     "z": 3.1
+    },
+    {
+     "ad": "Balkon",
+     "alan": 8.99,
+     "z": 3.1
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "baslik": "Neoklasik köşe daire",
+   "tip": "3+1",
+   "stil": "Neoklasik",
+   "net": 133.2,
+   "dis": 16.5,
+   "katlar": [
+    {
+     "z": 3.1,
+     "ad": "1. kat",
+     "poly": [
+      [
+       [
+        8.0,
+        -1.6
+       ],
+       [
+        8.0,
+        0.0
+       ],
+       [
+        7.4,
+        0.0
+       ],
+       [
+        7.4,
+        5.0
+       ],
+       [
+        10.8,
+        5.0
+       ],
+       [
+        10.8,
+        14.0
+       ],
+       [
+        20.0,
+        14.0
+       ],
+       [
+        20.0,
+        0.0
+       ],
+       [
+        19.4,
+        0.0
+       ],
+       [
+        19.4,
+        -1.6
+       ]
+      ]
+     ],
+     "merkez": [
+      14.67,
+      6.48
+     ]
+    }
+   ],
+   "yon": "Güney + Kuzey + Doğu",
+   "foto": [
+    "medya/d4_salon",
+    "medya/d4_mutfak",
+    "medya/d4_ebeveyn",
+    "medya/d4_banyo"
+   ],
+   "video": "medya/d4_gezinti.mp4",
+   "odalar": [
+    {
+     "ad": "Salon",
+     "alan": 40.23,
+     "z": 3.1
+    },
+    {
+     "ad": "Mutfak",
+     "alan": 21.75,
+     "z": 3.1
+    },
+    {
+     "ad": "Antre",
+     "alan": 9.47,
+     "z": 3.1
+    },
+    {
+     "ad": "Misafir WC",
+     "alan": 2.78,
+     "z": 3.1
+    },
+    {
+     "ad": "Banyo",
+     "alan": 4.66,
+     "z": 3.1
+    },
+    {
+     "ad": "Koridor",
+     "alan": 3.59,
+     "z": 3.1
+    },
+    {
+     "ad": "Ebeveyn banyosu",
+     "alan": 6.31,
+     "z": 3.1
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 12.47,
+     "z": 3.1
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 14.8,
+     "z": 3.1
+    },
+    {
+     "ad": "Ebeveyn yatak",
+     "alan": 17.19,
+     "z": 3.1
+    },
+    {
+     "ad": "Balkon",
+     "alan": 16.53,
+     "z": 3.1
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "baslik": "Loft dubleks + teras",
+   "tip": "4+1 dubleks",
+   "stil": "Endüstriyel loft",
+   "net": 157.3,
+   "dis": 41.9,
+   "katlar": [
+    {
+     "z": 6.2,
+     "ad": "2. kat",
+     "poly": [
+      [
+       [
+        0.6,
+        -1.6
+       ],
+       [
+        0.6,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        14.0
+       ],
+       [
+        7.4,
+        14.0
+       ],
+       [
+        7.4,
+        0.0
+       ],
+       [
+        6.8,
+        0.0
+       ],
+       [
+        6.8,
+        -1.6
+       ]
+      ]
+     ],
+     "merkez": [
+      3.7,
+      7.0
+     ]
+    },
+    {
+     "z": 9.3,
+     "ad": "3. kat",
+     "poly": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        14.0
+       ],
+       [
+        7.4,
+        14.0
+       ],
+       [
+        7.4,
+        0.0
+       ]
+      ]
+     ],
+     "merkez": [
+      3.7,
+      9.3
+     ]
+    }
+   ],
+   "yon": "Güney + Kuzey + Batı",
+   "foto": [
+    "medya/d5_salon",
+    "medya/d5_mutfak",
+    "medya/d5_ebeveyn",
+    "medya/d5_banyo"
+   ],
+   "video": "medya/d5_gezinti.mp4",
+   "odalar": [
+    {
+     "ad": "Salon + mutfak",
+     "alan": 44.26,
+     "z": 6.2
+    },
+    {
+     "ad": "İç merdiven",
+     "alan": 9.21,
+     "z": 6.2
+    },
+    {
+     "ad": "Antre",
+     "alan": 9.95,
+     "z": 6.2
+    },
+    {
+     "ad": "Misafir WC",
+     "alan": 2.13,
+     "z": 6.2
+    },
+    {
+     "ad": "Misafir odası",
+     "alan": 15.88,
+     "z": 6.2
+    },
+    {
+     "ad": "Çalışma odası",
+     "alan": 13.58,
+     "z": 6.2
+    },
+    {
+     "ad": "Balkon",
+     "alan": 8.99,
+     "z": 6.2
+    },
+    {
+     "ad": "Teras",
+     "alan": 32.93,
+     "z": 9.3
+    },
+    {
+     "ad": "Ebeveyn banyosu",
+     "alan": 4.75,
+     "z": 9.3
+    },
+    {
+     "ad": "Ebeveyn yatak",
+     "alan": 12.87,
+     "z": 9.3
+    },
+    {
+     "ad": "İç merdiven",
+     "alan": 9.21,
+     "z": 9.3
+    },
+    {
+     "ad": "Hol",
+     "alan": 5.98,
+     "z": 9.3
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 19.23,
+     "z": 9.3
+    },
+    {
+     "ad": "Banyo",
+     "alan": 10.22,
+     "z": 9.3
+    }
+   ]
+  },
+  {
+   "id": "D6",
+   "baslik": "Pergolalı çatı dubleksi",
+   "tip": "4+1 dubleks",
+   "stil": "Premium çağdaş",
+   "net": 211.3,
+   "dis": 73.8,
+   "katlar": [
+    {
+     "z": 6.2,
+     "ad": "2. kat",
+     "poly": [
+      [
+       [
+        8.0,
+        -1.6
+       ],
+       [
+        8.0,
+        0.0
+       ],
+       [
+        7.4,
+        0.0
+       ],
+       [
+        7.4,
+        5.0
+       ],
+       [
+        10.8,
+        5.0
+       ],
+       [
+        10.8,
+        14.0
+       ],
+       [
+        20.0,
+        14.0
+       ],
+       [
+        20.0,
+        0.0
+       ],
+       [
+        19.4,
+        0.0
+       ],
+       [
+        19.4,
+        -1.6
+       ]
+      ]
+     ],
+     "merkez": [
+      14.67,
+      6.48
+     ]
+    },
+    {
+     "z": 9.3,
+     "ad": "3. kat",
+     "poly": [
+      [
+       [
+        7.4,
+        -0.0
+       ],
+       [
+        7.4,
+        5.0
+       ],
+       [
+        10.8,
+        5.0
+       ],
+       [
+        10.8,
+        14.0
+       ],
+       [
+        20.0,
+        14.0
+       ],
+       [
+        20.0,
+        -0.0
+       ]
+      ]
+     ],
+     "merkez": [
+      15.4,
+      9.3
+     ]
+    }
+   ],
+   "yon": "Güney + Kuzey + Doğu",
+   "foto": [
+    "medya/d6_salon",
+    "medya/d6_mutfak",
+    "medya/d6_ebeveyn",
+    "medya/d6_banyo"
+   ],
+   "video": "medya/d6_gezinti.mp4",
+   "odalar": [
+    {
+     "ad": "Salon",
+     "alan": 40.23,
+     "z": 6.2
+    },
+    {
+     "ad": "Mutfak",
+     "alan": 21.75,
+     "z": 6.2
+    },
+    {
+     "ad": "Antre",
+     "alan": 9.96,
+     "z": 6.2
+    },
+    {
+     "ad": "İç merdiven",
+     "alan": 9.49,
+     "z": 6.2
+    },
+    {
+     "ad": "Misafir banyo",
+     "alan": 4.56,
+     "z": 6.2
+    },
+    {
+     "ad": "Kiler / çamaşır",
+     "alan": 4.9,
+     "z": 6.2
+    },
+    {
+     "ad": "Hol",
+     "alan": 4.12,
+     "z": 6.2
+    },
+    {
+     "ad": "Misafir odası",
+     "alan": 15.25,
+     "z": 6.2
+    },
+    {
+     "ad": "Çalışma odası",
+     "alan": 23.34,
+     "z": 6.2
+    },
+    {
+     "ad": "Balkon",
+     "alan": 16.53,
+     "z": 6.2
+    },
+    {
+     "ad": "Teras",
+     "alan": 57.31,
+     "z": 9.3
+    },
+    {
+     "ad": "Aile oturma",
+     "alan": 9.23,
+     "z": 9.3
+    },
+    {
+     "ad": "İç merdiven (galeri)",
+     "alan": 11.67,
+     "z": 9.3
+    },
+    {
+     "ad": "Ebeveyn yatak",
+     "alan": 15.92,
+     "z": 9.3
+    },
+    {
+     "ad": "Hol",
+     "alan": 6.09,
+     "z": 9.3
+    },
+    {
+     "ad": "Yatak odası",
+     "alan": 12.93,
+     "z": 9.3
+    },
+    {
+     "ad": "Banyo",
+     "alan": 9.1,
+     "z": 9.3
+    },
+    {
+     "ad": "Ebeveyn banyosu",
+     "alan": 12.73,
+     "z": 9.3
+    }
+   ]
+  }
+ ],
+ "noktalar": {
+  "sokak": [
+   {
+    "ad": "Ana giriş",
+    "alt": "Rampa, posta kutuları, aydınlatmalı kapı",
+    "p": [
+     9.05,
+     -2.0,
+     1.7
+    ],
+    "foto": "medya/dis_modern_on_gece"
+   },
+   {
+    "ad": "Bahçe terası",
+    "alt": "Zemin kat daireleri: özel bahçe",
+    "p": [
+     3.7,
+     -1.5,
+     1.5
+    ],
+    "daire": "D1"
+   },
+   {
+    "ad": "Açık otopark",
+    "alt": "Daire başına park yeri, EV şarj üniteleri",
+    "p": [
+     27.4,
+     19.0,
+     1.5
+    ]
+   },
+   {
+    "ad": "Spor salonu (bodrum)",
+    "alt": "Ortak alan, soyunma + duş",
+    "p": [
+     5.2,
+     -0.2,
+     1.0
+    ],
+    "kat": 0
+   }
+  ],
+  "cati": [
+   {
+    "ad": "Pergolalı teras",
+    "alt": "Açılır kapanır bioklimatik lameller, D6",
+    "p": [
+     14.5,
+     2.3,
+     10.4
+    ],
+    "daire": "D6"
+   },
+   {
+    "ad": "Loft terası",
+    "alt": "D5 üst kat terası",
+    "p": [
+     3.7,
+     2.3,
+     10.0
+    ],
+    "daire": "D5"
+   },
+   {
+    "ad": "Çatı",
+    "alt": "Merdiven kulesi, teknik hacim",
+    "p": [
+     9.1,
+     9.5,
+     13.2
+    ]
+   }
+  ]
+ }
+}

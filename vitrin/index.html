@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr" data-varlik="../varlik/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridyen Evleri · Daireler</title>
+<link rel="stylesheet" href="stil.css?v=1">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"
+} }
+</script>
+</head>
+<body class="gece mod-giris">
+<canvas id="sahne"></canvas>
+<div id="perde"></div>
+
+<div id="yukleme">
+  <div class="kutu">
+    <div class="logo">MERİDYEN<br>EVLERİ</div>
+    <div class="cubuk"><div id="ilerleme"></div></div>
+    <div id="yukleme-metin">Hazırlanıyor…</div>
+  </div>
+</div>
+
+<!-- üst çubuk -->
+<header id="ust">
+  <button id="logo" class="logo" title="Başa dön">MERİDYEN<br>EVLERİ</button>
+  <nav id="sekmeler">
+    <button data-m="daireler">Daireler</button>
+    <button data-m="cati">Çatı</button>
+    <button data-m="sokak">Sokak</button>
+  </nav>
+  <div class="sag">
+    <div class="ikili" id="cephe" title="Cephe">
+      <button data-c="modern" class="secili">Modern</button><button data-c="tas">Taş</button>
+    </div>
+    <div class="ikili" id="tema" title="Gündüz / gece">
+      <button data-t="gunduz">☀</button><button data-t="gece" class="secili">☾</button>
+    </div>
+    <button id="iletisim-ac" class="beyaz">İletişim</button>
+  </div>
+</header>
+<button id="geri" title="Geri">←</button>
+
+<!-- açılış -->
+<section id="giris">
+  <h1 id="g-ad">Meridyen<br>Evleri</h1>
+  <p id="g-slogan"></p>
+  <div class="satir">
+    <button id="g-sec" class="beyaz">Daire seç</button>
+    <span class="adres" id="g-adres"></span>
+  </div>
+  <div id="g-sayilar"></div>
+</section>
+
+<!-- kat seçici -->
+<div id="katlar"></div>
+
+<!-- 3B üstü işaretler -->
+<div id="isaretler"></div>
+
+<!-- daire üstüne gelince küçük kart -->
+<div id="minikart"><img alt=""><div class="m-y"><b></b><span></span><i>Açmak için tıkla</i></div></div>
+
+<!-- alt şerit: seçili / üstündeki daire -->
+<div id="serit">
+  <div class="s-sol"><small>← DAİRE LİSTESİ</small><div class="s-no"></div><div class="s-ad"></div></div>
+  <div class="s-sag"><button class="beyaz" data-a="gez">İçeride gez</button><button data-a="gorus">Görüşme ayarla</button></div>
+</div>
+<div id="liste"></div>
+
+<!-- detay paneli -->
+<aside id="detay">
+  <button class="kapat" title="Kapat">✕</button>
+  <div class="d-foto"><img id="d-buyuk" alt=""><button class="d-oynat" title="Gezinti videosu">▶ Videoyu izle</button></div>
+  <div class="d-govde">
+    <small id="d-ust"></small>
+    <h2 id="d-baslik"></h2>
+    <div class="d-izgara" id="d-izgara"></div>
+    <div class="d-dugmeler">
+      <button class="beyaz" data-a="gorus">Görüşme ayarla</button>
+      <button data-a="gez">İçeride gez</button>
+      <button data-a="video">Gezinti videosu</button>
+    </div>
+    <div class="d-kucuk" id="d-kucuk"></div>
+    <details><summary>Oda listesi</summary><div id="d-odalar"></div></details>
+  </div>
+</aside>
+
+<!-- sokak / çatı kartları -->
+<div id="noktaserit"></div>
+
+<!-- çatı: pergola -->
+<div id="pergola-kutu"><small>PERGOLA LAMELLERİ <b id="pergola-deger">55°</b></small><input type="range" id="pergola" min="0" max="90" value="55"></div>
+
+<!-- video -->
+<div id="video-kutu" class="modal"><div class="ic"><button class="kapat">✕</button><video id="video" controls playsinline preload="none"></video></div></div>
+
+<!-- iletişim -->
+<div id="iletisim" class="modal"><div class="ic form">
+  <button class="kapat">✕</button>
+  <small>MERİDYEN EVLERİ · SATIŞ OFİSİ</small>
+  <h2>Görüşme ayarla</h2>
+  <label>Daire<select id="f-daire"></select></label>
+  <label>Adınız<input id="f-ad" autocomplete="name"></label>
+  <label>Uygun zaman<select id="f-zaman"><option>Hafta içi, gündüz</option><option>Hafta içi, akşam</option><option>Hafta sonu</option></select></label>
+  <div class="d-dugmeler"><a id="f-wa" class="dugme beyaz" target="_blank" rel="noopener">WhatsApp ile gönder</a><a id="f-tel" class="dugme">Ara</a></div>
+  <p class="not" id="f-not"></p>
+</div></div>
+
+<!-- iç gezinti -->
+<button id="cik">✕ Dışarı çık</button>
+<div id="joy"><div></div></div>
+<div id="nisan"></div>
+<div id="yardim"></div>
+<div id="bilgi"></div>
+
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
